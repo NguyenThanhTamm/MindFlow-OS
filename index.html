@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindFlow OS - Bảng Điều Khiển Quản Lý Cuộc Sống Cá Nhân</title>
+  <meta name="description" content="MindFlow OS là ứng dụng web quản lý cuộc sống cá nhân: Đếm giờ Pomodoro, Ma trận công việc Eisenhower, Theo dõi thói quen, Ghi chép chi tiêu và Nhật ký cảm xúc.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar-nav">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <span class="brand-name">MindFlow OS</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <a href="#dashboard" id="nav-btn-dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+            Tổng Quan
+          </a>
+        </li>
+        <li class="nav-item" data-tab="tasks">
+          <a href="#tasks" id="nav-btn-tasks">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            Ma Trận Task
+          </a>
+        </li>
+        <li class="nav-item" data-tab="focus">
+          <a href="#focus" id="nav-btn-focus">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Tập Trung
+          </a>
+        </li>
+        <li class="nav-item" data-tab="habits">
+          <a href="#habits" id="nav-btn-habits">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            Thói Quen
+          </a>
+        </li>
+        <li class="nav-item" data-tab="finance">
+          <a href="#finance" id="nav-btn-finance">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect><line x1="12" y1="20" x2="12" y2="4"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+            Chi Tiêu
+          </a>
+        </li>
+        <li class="nav-item" data-tab="journal">
+          <a href="#journal" id="nav-btn-journal">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            Nhật Ký & Mood
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer" style="flex-direction: column; align-items: stretch; gap: 0.75rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+        <button class="btn btn-secondary" id="btn-open-donate-modal" style="width: 100%; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), rgba(139, 92, 246, 0.08)); border-color: rgba(255, 255, 255, 0.06); padding: 0.5rem 1rem; border-radius: var(--radius-md);">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--danger)" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          Donate ủng hộ
+        </button>
+        <div class="theme-toggle" id="theme-toggle-container" style="width: 100%; justify-content: space-between;">
+          <button class="theme-btn active" id="btn-theme-dark" title="Chế độ Tối" style="flex: 1;">
+            <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <button class="theme-btn" id="btn-theme-light" title="Chế độ Sáng" style="flex: 1;">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Shell -->
+    <div class="main-wrapper">
+      
+      <!-- Mobile Top Header Bar -->
+      <div class="mobile-header-bar glass-panel" style="display: none; justify-content: space-between; align-items: center; padding: 0.65rem 1rem; margin-bottom: 1.5rem; border-radius: var(--radius-md);">
+        <div class="brand" style="margin-bottom: 0; padding-left: 0; display: flex; align-items: center; gap: 0.5rem;">
+          <div class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem; border-radius: 6px;">M</div>
+          <span class="brand-name" style="font-size: 1.1rem;">MindFlow OS</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <button class="btn btn-icon" id="btn-mobile-donate" title="Donate ủng hộ" style="width: 32px; height: 32px; border-radius: 50%; background: rgba(244, 63, 94, 0.05); color: var(--danger);">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+          <button class="btn btn-icon" id="btn-mobile-theme" title="Đổi giao diện" style="width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.04);">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <header class="app-header">
+        <div class="header-greeting">
+          <h1 id="app-greeting">Xin chào!</h1>
+          <p id="app-sub-greeting">Chúc bạn một ngày làm việc hiệu quả và tràn đầy năng lượng.</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-badge glass-panel" id="header-date">
+            <svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span id="current-date-text">Thứ Năm, 2 Tháng 7</span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- =========================================
+           1. TAB TỔNG QUAN (DASHBOARD)
+           ========================================= -->
+      <section class="tab-content active" id="tab-dashboard">
+        <div class="dashboard-grid">
+          
+          <!-- Hero Card (Quotes & Quick Stats) -->
+          <div class="glass-panel dashboard-card-hero">
+            <div class="hero-content">
+              <p class="hero-quote" id="dashboard-quote">"Cách tốt nhất để dự đoán tương lai là tự kiến tạo ra nó."</p>
+              <p class="hero-quote-author" id="dashboard-quote-author">- Alan Kay</p>
+            </div>
+            
+            <div class="stat-tiles-row">
+              <div class="stat-tile">
+                <div class="stat-tile-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div class="stat-tile-info">
+                  <h4>Tasks Xong</h4>
+                  <p id="stat-tasks-completed">0/0</p>
+                </div>
+              </div>
+              
+              <div class="stat-tile">
+                <div class="stat-tile-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                </div>
+                <div class="stat-tile-info">
+                  <h4>Thói Quen</h4>
+                  <p id="stat-habits-score">0%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Widget: Mini Pomodoro Timer -->
+          <div class="glass-panel db-widget" id="widget-dashboard-timer">
+            <div class="widget-title">
+              <h3>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Focus Session
+              </h3>
+              <a href="#focus" class="shortcut-btn" id="db-shortcut-focus">Chi tiết &rarr;</a>
+            </div>
+            <div class="widget-content">
+              <div class="mini-timer-view">
+                <div class="mini-timer-ring">
+                  <svg>
+                    <circle class="circle-bg" cx="40" cy="40" r="34"></circle>
+                    <circle class="circle-progress" id="db-timer-progress" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+                  </svg>
+                  <span class="mini-timer-text" id="db-timer-digits">25:00</span>
+                </div>
+                <div class="mini-timer-info">
+                  <h4 id="db-timer-phase">Tập trung</h4>
+                  <p id="db-timer-subtitle">Giữ tâm trí thông suốt</p>
+                  <button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;" id="db-timer-toggle-btn">Bắt đầu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget: Eisenhower Urgent Tasks -->
+          <div class="glass-panel db-widget">
+            <div class="widget-title">
+              <h3>
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Q1: Quan Trọng & Khẩn Cấp
+              </h3>
+              <a href="#tasks" class="shortcut-btn">Quản lý &rarr;</a>
+            </div>
+            <div class="widget-content" style="justify-content: flex-start; overflow-y: auto; max-height: 140px;">
+              <div class="mini-tasks-list" id="db-urgent-tasks-list">
+                <!-- Dynamic Content -->
+                <p class="text-muted" style="font-size: 0.85rem; text-align: center; margin-top: 1.5rem;">Không có task khẩn cấp nào!</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Widget: Mini Habits Tracker -->
+          <div class="glass-panel db-widget">
+            <div class="widget-title">
+              <h3>
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                Thói Quen Hôm Nay
+              </h3>
+              <a href="#habits" class="shortcut-btn">Xem tất cả &rarr;</a>
+            </div>
+            <div class="widget-content" style="justify-content: flex-start; overflow-y: auto; max-height: 140px;">
+              <div class="mini-habits-list" id="db-habits-list">
+                <!-- Dynamic Content -->
+                <p class="text-muted" style="font-size: 0.85rem; text-align: center; margin-top: 1.5rem;">Chưa cài đặt thói quen nào.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget: Finance Summary -->
+          <div class="glass-panel db-widget">
+            <div class="widget-title">
+              <h3>
+                <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                Tổng Quan Ví Tháng
+              </h3>
+              <a href="#finance" class="shortcut-btn">Ví tiền &rarr;</a>
+            </div>
+            <div class="widget-content">
+              <div class="finance-summary-view">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+                  <span style="font-size: 0.8rem; color: var(--text-secondary);">Số dư:</span>
+                  <span style="font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; color: var(--success);" id="db-finance-balance">0đ</span>
+                </div>
+                <div class="finance-bar-container">
+                  <div class="finance-bar-fill" id="db-finance-bar-fill" style="width: 0%;"></div>
+                </div>
+                <div class="finance-labels">
+                  <span id="db-finance-income">Thu: 0đ</span>
+                  <span id="db-finance-expense">Chi: 0đ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget: Mood Snapshot -->
+          <div class="glass-panel db-widget">
+            <div class="widget-title">
+              <h3>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+                Tâm Trạng Hôm Nay
+              </h3>
+              <a href="#journal" class="shortcut-btn">Nhật ký &rarr;</a>
+            </div>
+            <div class="widget-content">
+              <div class="mood-summary-view">
+                <div class="mood-visual-circle" id="db-mood-icon" style="background: rgba(139, 92, 246, 0.1); color: var(--accent-purple);">😐</div>
+                <div>
+                  <h4 style="font-size: 0.95rem; margin-bottom: 0.15rem;" id="db-mood-text">Bình thường</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.8rem;" id="db-journal-status">Chưa viết nhật ký hôm nay</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- =========================================
+           2. TAB MA TRẬN EISENHOWER
+           ========================================= -->
+      <section class="tab-content" id="tab-tasks">
+        <div class="matrix-container">
+          <div class="matrix-header">
+            <div>
+              <h2 style="font-family: var(--font-title); font-size: 1.5rem; font-weight: 700;">Ma Trận Quyết Định Eisenhower</h2>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">Phân loại công việc để tập trung vào điều thực sự quan trọng.</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+              <div class="glass-panel" style="display: flex; align-items: center; padding: 0.3rem 0.75rem; gap: 0.5rem; border-radius: var(--radius-md); font-size: 0.8rem;">
+                <span style="color: var(--text-secondary);">Tag:</span>
+                <select id="task-tag-filter" style="background: transparent; border: none; color: var(--text-primary); font-family: var(--font-body); font-weight: 500; cursor: pointer; outline: none; padding-right: 0.5rem;">
+                  <option value="all" style="background: var(--bg-secondary); color: var(--text-primary);">Tất cả</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary" id="btn-clear-completed-tasks">Xoá Task Hoàn Thành</button>
+            </div>
+          </div>
+          
+          <div class="matrix-grid">
+            
+            <!-- Quadrant 1: Urgent & Important -->
+            <div class="glass-panel matrix-quadrant quadrant-q1" id="quadrant-q1" data-quadrant="q1">
+              <div class="quadrant-title">
+                <span>1. LÀM NGAY</span>
+                <span class="quadrant-badge">Khẩn Cấp & Quan Trọng</span>
+              </div>
+              <div class="task-list" id="list-q1">
+                <!-- Tasks will load here dynamically -->
+              </div>
+              <div class="task-input-container">
+                <input type="text" class="task-input" id="input-q1" placeholder="Thêm việc khẩn cấp...">
+                <button class="btn btn-primary" style="padding: 0.5rem;" id="btn-add-q1" title="Thêm Task">+</button>
+              </div>
+            </div>
+            
+            <!-- Quadrant 2: Important, Not Urgent -->
+            <div class="glass-panel matrix-quadrant quadrant-q2" id="quadrant-q2" data-quadrant="q2">
+              <div class="quadrant-title">
+                <span>2. LÊN LỊCH</span>
+                <span class="quadrant-badge">Quan Trọng, Không Khẩn</span>
+              </div>
+              <div class="task-list" id="list-q2">
+                <!-- Tasks will load here dynamically -->
+              </div>
+              <div class="task-input-container">
+                <input type="text" class="task-input" id="input-q2" placeholder="Thêm việc phát triển bản thân...">
+                <button class="btn btn-primary" style="padding: 0.5rem;" id="btn-add-q2" title="Thêm Task">+</button>
+              </div>
+            </div>
+            
+            <!-- Quadrant 3: Urgent, Not Important -->
+            <div class="glass-panel matrix-quadrant quadrant-q3" id="quadrant-q3" data-quadrant="q3">
+              <div class="quadrant-title">
+                <span>3. ỦY QUYỀN</span>
+                <span class="quadrant-badge">Khẩn Cấp, Ít Quan Trọng</span>
+              </div>
+              <div class="task-list" id="list-q3">
+                <!-- Tasks will load here dynamically -->
+              </div>
+              <div class="task-input-container">
+                <input type="text" class="task-input" id="input-q3" placeholder="Thêm việc nhờ vả / lọc thư...">
+                <button class="btn btn-primary" style="padding: 0.5rem;" id="btn-add-q3" title="Thêm Task">+</button>
+              </div>
+            </div>
+            
+            <!-- Quadrant 4: Not Urgent & Not Important -->
+            <div class="glass-panel matrix-quadrant quadrant-q4" id="quadrant-q4" data-quadrant="q4">
+              <div class="quadrant-title">
+                <span>4. LOẠI BỎ</span>
+                <span class="quadrant-badge">Không Khẩn & Ít Quan Trọng</span>
+              </div>
+              <div class="task-list" id="list-q4">
+                <!-- Tasks will load here dynamically -->
+              </div>
+              <div class="task-input-container">
+                <input type="text" class="task-input" id="input-q4" placeholder="Thêm việc tiêu tốn thời gian...">
+                <button class="btn btn-primary" style="padding: 0.5rem;" id="btn-add-q4" title="Thêm Task">+</button>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      
+      <!-- =========================================
+           3. TAB TẬP TRUNG (POMODORO)
+           ========================================= -->
+      <section class="tab-content" id="tab-focus">
+        <div class="focus-container">
+          
+          <!-- Countdown Card -->
+          <div class="glass-panel focus-timer-card">
+            
+            <div class="timer-modes-select">
+              <button class="timer-mode-btn active" id="btn-mode-pomodoro" data-duration="25" data-phase="focus">Pomodoro</button>
+              <button class="timer-mode-btn" id="btn-mode-short" data-duration="5" data-phase="short-break">Nghỉ Ngắn</button>
+              <button class="timer-mode-btn" id="btn-mode-long" data-duration="15" data-phase="long-break">Nghỉ Dài</button>
+            </div>
+            
+            <!-- Animated Sound Wave Visualizer -->
+            <div class="sound-wave-visualizer" id="focus-sound-visualizer">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            
+            <div class="timer-visual-area">
+              <svg class="timer-svg">
+                <circle class="circle-bg" cx="140" cy="140" r="128"></circle>
+                <circle class="circle-progress" id="timer-progress-ring" cx="140" cy="140" r="128" stroke-dasharray="804.2" stroke-dashoffset="804.2"></circle>
+              </svg>
+              <div class="timer-time-display">
+                <span class="timer-digits" id="timer-time-text">25:00</span>
+                <span class="timer-phase-label" id="timer-phase-text">Tập trung</span>
+              </div>
+            </div>
+            
+            <div class="timer-controls">
+              <button class="btn-timer-sub" id="btn-timer-reset" title="Đặt lại">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+              </button>
+              <button class="btn-timer-main" id="btn-timer-toggle">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" id="play-icon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </button>
+              <button class="btn-timer-sub" id="btn-timer-skip" title="Bỏ qua">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Soundscape & Breathing Side Panels -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- Soundscape Box -->
+            <div class="glass-panel soundboard-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.1rem; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                Âm Thanh Thư Giãn
+              </h3>
+              
+              <div class="soundboard-grid">
+                
+                <!-- Sound 1: Lofi Beats -->
+                <div class="sound-item" id="sound-lofi">
+                  <div class="sound-info">
+                    <div class="sound-icon-wrapper">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    </div>
+                    <span class="sound-title">Lofi Chill</span>
+                  </div>
+                  <div class="sound-control-right">
+                    <input type="range" class="sound-volume" id="vol-lofi" min="0" max="1" step="0.05" value="0.5">
+                    <button class="btn-icon play-ambient-btn" data-sound="lofi" title="Phát/Dừng">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Sound 2: Rain Sound -->
+                <div class="sound-item" id="sound-rain">
+                  <div class="sound-info">
+                    <div class="sound-icon-wrapper">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="16" y1="13" x2="16" y2="21"></line><line x1="8" y1="13" x2="8" y2="21"></line><line x1="12" y1="15" x2="12" y2="23"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
+                    </div>
+                    <span class="sound-title">Mưa Phun</span>
+                  </div>
+                  <div class="sound-control-right">
+                    <input type="range" class="sound-volume" id="vol-rain" min="0" max="1" step="0.05" value="0.5">
+                    <button class="btn-icon play-ambient-btn" data-sound="rain" title="Phát/Dừng">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Sound 3: Forest/Nature -->
+                <div class="sound-item" id="sound-forest">
+                  <div class="sound-info">
+                    <div class="sound-icon-wrapper">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 22h20L12 2z"></path></svg>
+                    </div>
+                    <span class="sound-title">Nhạc Rừng</span>
+                  </div>
+                  <div class="sound-control-right">
+                    <input type="range" class="sound-volume" id="vol-forest" min="0" max="1" step="0.05" value="0.5">
+                    <button class="btn-icon play-ambient-btn" data-sound="forest" title="Phát/Dừng">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                  </div>
+                </div>
+                
+                <!-- Sound 4: Cafe white noise -->
+                <div class="sound-item" id="sound-cafe">
+                  <div class="sound-info">
+                    <div class="sound-icon-wrapper">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                    </div>
+                    <span class="sound-title">Quán Cà Phê</span>
+                  </div>
+                  <div class="sound-control-right">
+                    <input type="range" class="sound-volume" id="vol-cafe" min="0" max="1" step="0.05" value="0.5">
+                    <button class="btn-icon play-ambient-btn" data-sound="cafe" title="Phát/Dừng">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+            
+            <!-- Breathing Guide Box -->
+            <div class="glass-panel breathing-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.1rem; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                Nhịp Thở Chánh Niệm
+              </h3>
+              <div class="breathing-content">
+                <div class="breathing-circle-outer">
+                  <div class="breathing-circle-inner" id="breathing-bubble"></div>
+                  <span class="breathing-instruction" id="breathing-instruction">Bắt đầu</span>
+                </div>
+                <button class="btn btn-secondary" id="btn-breathing-toggle">Bắt Đầu Tập (4-4-4-4)</button>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- =========================================
+           4. TAB THÓI QUEN (HABIT TRACKER)
+           ========================================= -->
+      <section class="tab-content" id="tab-habits">
+        <div class="habits-container">
+          <div class="habits-header">
+            <div>
+              <h2 style="font-family: var(--font-title); font-size: 1.5rem; font-weight: 700;">Hệ Thống Thiết Lập Thói Quen</h2>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">Kiên trì mỗi ngày để tạo nên những chuyển biến phi thường.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-open-habit-modal">+ Thêm Thói Quen</button>
+          </div>
+          
+          <div class="habits-list" id="habits-list-container">
+            <!-- Habit Cards will render here -->
+          </div>
+        </div>
+      </section>
+      
+      <!-- =========================================
+           5. TAB CHI TIÊU (FINANCE)
+           ========================================= -->
+      <section class="tab-content" id="tab-finance">
+        <div class="finance-container">
+          
+          <!-- Left form and quick stats -->
+          <div class="glass-panel finance-flow-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.1rem; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+              Thêm Giao Dịch Mới
+            </h3>
+            
+            <form id="finance-form" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="form-group">
+                <label for="fin-desc">Mô tả giao dịch</label>
+                <input type="text" class="form-control" id="fin-desc" placeholder="Ví dụ: Ăn trưa, Nhận lương..." required>
+              </div>
+              <div class="form-group">
+                <label for="fin-amount">Số tiền (đ)</label>
+                <input type="number" class="form-control" id="fin-amount" placeholder="Số tiền..." min="1000" step="1000" required>
+              </div>
+              <div class="form-group">
+                <label for="fin-type">Loại giao dịch</label>
+                <select class="form-control" id="fin-type">
+                  <option value="expense">Chi tiêu (-)</option>
+                  <option value="income">Thu nhập (+)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fin-category">Phân loại</label>
+                <select class="form-control" id="fin-category">
+                  <option value="Sinh hoạt">Sinh hoạt</option>
+                  <option value="Ăn uống">Ăn uống</option>
+                  <option value="Giải trí">Giải trí</option>
+                  <option value="Thu nhập">Thu nhập</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">Ghi Lại Giao Dịch</button>
+            </form>
+          </div>
+          
+          <!-- Right ledger history & SVG graphs -->
+          <div class="glass-panel finance-ledger-card">
+            <div class="finance-summary-cards">
+              <div class="finance-sum-card income">
+                <h4>Tổng Thu Nhập</h4>
+                <p id="ledger-total-income">0đ</p>
+              </div>
+              <div class="finance-sum-card expense">
+                <h4>Tổng Chi Tiêu</h4>
+                <p id="ledger-total-expense">0đ</p>
+              </div>
+            </div>
+            
+            <!-- Graphic dynamic visualizer -->
+            <div class="charts-row">
+              <div class="chart-container trend-chart-container">
+                <span class="chart-title-tag">Xu hướng (7 ngày)</span>
+                <svg class="chart-svg" id="finance-chart-svg" viewBox="0 0 350 180">
+                  <!-- Grid lines and line graphs will be inserted here dynamically -->
+                </svg>
+              </div>
+              
+              <div class="chart-container donut-chart-container">
+                <span class="chart-title-tag">Phân loại chi tiêu</span>
+                <div style="position: relative; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                  <svg id="finance-donut-svg" viewBox="0 0 100 100" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                    <!-- Donut segments dynamic path -->
+                  </svg>
+                  <div class="donut-label-center">
+                    <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Tổng Chi</span>
+                    <span id="donut-total-val" style="font-family: var(--font-title); font-weight: 700; font-size: 0.9rem;">0đ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-tooltip" id="finance-chart-tooltip"></div>
+            </div>
+            
+            <h3 style="font-family: var(--font-title); font-size: 1rem; font-weight: 600; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+              Lịch Sử Giao Dịch
+            </h3>
+            
+            <div class="ledger-table-container">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Mô tả</th>
+                    <th>Phân loại</th>
+                    <th>Số tiền</th>
+                    <th>Loại</th>
+                    <th>Hành động</th>
+                  </tr>
+                </thead>
+                <tbody id="finance-ledger-tbody">
+                  <!-- Dynamic lines -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+      <!-- =========================================
+           6. TAB NHẬT KÝ (JOURNAL)
+           ========================================= -->
+      <section class="tab-content" id="tab-journal">
+        <div class="journal-container">
+          
+          <!-- Left: Write reflection -->
+          <div class="glass-panel journal-write-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; font-weight: 600;">
+              Nhật Ký Tâm Trạng Hôm Nay
+            </h3>
+            
+            <div class="form-group">
+              <label>Bạn cảm thấy thế nào hôm nay?</label>
+              <div class="mood-selector" id="journal-mood-selector">
+                <button class="mood-btn" data-mood="1" title="Tồi tệ">
+                  <span class="mood-emoji">😢</span>
+                  <span class="mood-label">Tệ</span>
+                </button>
+                <button class="mood-btn" data-mood="2" title="Không vui">
+                  <span class="mood-emoji">🙁</span>
+                  <span class="mood-label">Kém</span>
+                </button>
+                <button class="mood-btn active" data-mood="3" title="Bình thường">
+                  <span class="mood-emoji">😐</span>
+                  <span class="mood-label">Ổn</span>
+                </button>
+                <button class="mood-btn" data-mood="4" title="Khá tốt">
+                  <span class="mood-emoji">🙂</span>
+                  <span class="mood-label">Tốt</span>
+                </button>
+                <button class="mood-btn" data-mood="5" title="Tuyệt vời">
+                  <span class="mood-emoji">😄</span>
+                  <span class="mood-label">Vui</span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="form-group" style="flex-grow: 1; display: flex; flex-direction: column;">
+              <label for="journal-note">Viết suy nghĩ của bạn (Bài học, niềm vui hoặc mục tiêu ngày mai...)</label>
+              <textarea class="form-control journal-textarea" id="journal-note" placeholder="Hôm nay là một ngày..."></textarea>
+            </div>
+            
+            <button class="btn btn-primary" id="btn-save-journal">Lưu Nhật Ký</button>
+          </div>
+          
+          <!-- Right: Journal timeline -->
+          <div class="glass-panel journal-history-card">
+            <h3 style="font-family: var(--font-title); font-size: 1.15rem; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+              Dòng Thời Gian Nhật Ký
+            </h3>
+            
+            <div class="journal-timeline" id="journal-timeline-container">
+              <!-- Logs will print here -->
+              <p class="text-muted" style="font-size: 0.85rem; text-align: center; margin-top: 3rem;">Chưa có nhật ký nào được lưu.</p>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+      
+    </div>
+  </div>
+  
+  <!-- =========================================
+       MODAL ADD HABIT
+       ========================================= -->
+  <div class="modal-overlay" id="habit-modal-overlay">
+    <div class="glass-panel modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">Tạo Thói Quen Mới</h2>
+        <button class="btn-icon" id="btn-close-habit-modal" style="font-size: 1.25rem;">&times;</button>
+      </div>
+      
+      <div class="form-group">
+        <label for="habit-name">Tên thói quen</label>
+        <input type="text" class="form-control" id="habit-name" placeholder="Ví dụ: Đọc sách 15 phút, Chạy bộ..." required>
+      </div>
+      
+      <div class="form-group">
+        <label for="habit-desc">Ghi chú ngắn</label>
+        <input type="text" class="form-control" id="habit-desc" placeholder="Tần suất hoặc mục đích...">
+      </div>
+      
+      <div class="form-group">
+        <label>Chọn màu đại diện</label>
+        <div class="color-picker-grid" id="habit-color-picker">
+          <div class="color-option selected" data-color="#6366f1" style="background-color: #6366f1; color: #6366f1;"></div>
+          <div class="color-option" data-color="#8b5cf6" style="background-color: #8b5cf6; color: #8b5cf6;"></div>
+          <div class="color-option" data-color="#10b981" style="background-color: #10b981; color: #10b981;"></div>
+          <div class="color-option" data-color="#f59e0b" style="background-color: #f59e0b; color: #f59e0b;"></div>
+          <div class="color-option" data-color="#f43f5e" style="background-color: #f43f5e; color: #f43f5e;"></div>
+          <div class="color-option" data-color="#06b6d4" style="background-color: #06b6d4; color: #06b6d4;"></div>
+        </div>
+      </div>
+      
+      <button class="btn btn-primary" id="btn-save-new-habit" style="width: 100%; padding: 0.75rem;">Lưu Thói Quen</button>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL DONATE
+       ========================================= -->
+  <div class="modal-overlay" id="donate-modal-overlay">
+    <div class="glass-panel modal-box" style="max-width: 400px; text-align: center; display: flex; flex-direction: column; gap: 1.25rem;">
+      <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+        <h2 style="width: 100%; font-family: var(--font-title); font-size: 1.35rem; background: linear-gradient(135deg, var(--danger), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center;">Đồng hành cùng tác giả ☕</h2>
+      </div>
+      
+      <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+        Sự ủng hộ của bạn là động lực to lớn giúp mình cải tiến MindFlow OS tốt hơn mỗi ngày!
+      </p>
+
+      <!-- QR Container -->
+      <div style="background: #ffffff; padding: 0.75rem; border-radius: var(--radius-md); display: inline-block; margin: 0 auto; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.1); width: 220px; height: 220px; position: relative;">
+        <img id="donate-qr-img" src="https://img.vietqr.io/image/MB-010765-compact2.jpg?accountName=NGUYEN%20THANH%20TAM&addInfo=MindFlow%20OS%20Donate" alt="VietQR Donate" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+
+      <!-- Bank Details -->
+      <div class="glass-panel" style="background: rgba(255,255,255,0.02); padding: 0.75rem 1rem; border-radius: var(--radius-md); text-align: left; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8rem; border-color: var(--border-color);">
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-secondary);">Ngân hàng:</span>
+          <strong>MB Bank (Quân Đội)</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: var(--text-secondary);">Số tài khoản:</span>
+          <span style="display: flex; align-items: center; gap: 0.5rem;">
+            <strong id="donate-account-num">010765</strong>
+            <button class="btn" id="btn-copy-acc" style="padding: 0.15rem 0.4rem; font-size: 0.65rem; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: var(--transition-smooth);">Copy</button>
+          </span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-secondary);">Chủ tài khoản:</span>
+          <strong>NGUYEN THANH TAM</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btn-close-donate-modal" style="width: 100%;">Đóng</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

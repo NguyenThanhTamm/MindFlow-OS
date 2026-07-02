@@ -1,0 +1,14 @@
+# Log files
+*.log
+
+# Editor & IDE settings
+.vscode/
+.idea/
+.DS_Store
+
+# Agent temporary logs
+.agents/
+.system_generated/
+.tempmediaStorage/
+node_modules/
+dist/
